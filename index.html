@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: transparent;
+    color: #2A1A10;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .faq-category {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C4836A;
+    font-weight: 500;
+    margin: 32px 0 8px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #E8DDD5;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #2A1A10;
+    line-height: 1.3;
+  }
+
+  .faq-icon {
+    font-size: 22px;
+    color: #C4836A;
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 500px;
+    padding-bottom: 20px;
+  }
+
+  .faq-answer p {
+    font-size: 14px;
+    color: #5A3A2A;
+    line-height: 1.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="faq-category">Questions générales</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Pourquoi choisir la médiation familiale ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>La médiation offre un espace pour se parler autrement, comprendre ce qui fait vraiment conflit et retrouver la capacité de décider ensemble — là où une procédure judiciaire tranche et là où une thérapie travaille sur le vécu individuel, la médiation traite ce que les autres démarches ne traitent pas. Elle permet de préserver les liens familiaux et de privilégier l'intérêt des enfants. Les accords qui en émergent sont construits par vous-mêmes — ce qui les rend plus durables et plus facilement applicables au quotidien.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Est-ce que la médiation est obligatoire ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>Non. La médiation familiale est toujours volontaire — elle ne peut s'engager et se poursuivre que si toutes les personnes concernées y consentent librement.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">À qui s'adresse la médiation familiale ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>À toute personne confrontée à un conflit, un différend ou une tension dans ses liens familiaux — un couple en difficulté ou en séparation, des parents séparés, un parent et son adolescent·e, des frères et sœurs en désaccord, des grands-parents éloignés de leurs petits-enfants, ou des aidants autour d'un parent dépendant.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Combien coûte une médiation familiale ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>Le tarif est de 60 € par heure. Pour l'entretien individuel ou commun préalable, ce tarif s'applique à la séance. Pour les séances de médiation, il est de 60 € par personne adulte présente — les enfants ne sont pas facturés. Le premier contact téléphonique est gratuit.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Combien de temps dure une médiation familiale ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>Une médiation familiale se déroule en moyenne sur 3 à 4 séances de 1h30 à 2h. Le rythme est défini avec vous — en général une séance toutes les deux à trois semaines. La durée totale dépend de votre situation et de ce que vous souhaitez aborder.</p>
+  </div>
+</div>
+
+<div class="faq-category">Questions pratiques</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Peut-on faire une médiation si une procédure judiciaire est en cours ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>En règle générale, la médiation intervient en dehors de toute procédure judiciaire. Cependant, le juge aux affaires familiales peut vous orienter vers la médiation en cours de procédure — votre adhésion reste libre et volontaire. Si vous avez un doute sur votre situation, contactez-moi pour un premier échange gratuit.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Comment savoir si la médiation est adaptée à ma situation ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>Le premier échange téléphonique gratuit est précisément fait pour ça. Vous me décrivez votre situation en quelques mots — ce qui vous amène, ce que vous espérez trouver — et nous évaluons ensemble si la médiation correspond à ce dont vous avez besoin. Si ce n'est pas le cas, je pourrai vous orienter vers des professionnels adaptés.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Que se passe-t-il si nous sommes plus de deux personnes ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>Au-delà de deux personnes, je peux proposer une co-médiation — une médiatrice et moi-même accompagnons votre démarche. C'est une option que nous évaluons ensemble lors du premier contact, en fonction de votre situation. Le tarif peut être différent — nous en discutons au moment de l'entretien préalable.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Les enfants mineurs participent-ils à la médiation ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>La médiation se déroule entre les adultes concernés — ce sont eux qui décident, en tant que titulaires de l'autorité parentale. Les enfants mineurs ne participent pas aux séances. Cependant, selon la situation, il est possible de leur donner la parole pour qu'ils puissent exprimer leur vécu — cela se fait dans un cadre distinct, en accord avec les deux parents, et ne change pas le fait que les décisions restent celles des adultes.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Quelle est la différence entre la médiation familiale et une thérapie de couple ou familiale ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>La médiation familiale et la thérapie de couple ou familiale sont deux démarches distinctes — on ne peut pas les mener simultanément. La thérapie travaille sur le système familial, les places et les rôles de chacun, les dynamiques relationnelles profondes. La médiation travaille sur la communication et la relation dans une situation précise et limitée dans le temps — elle n'a pas pour objet de modifier le fonctionnement psychologique des personnes. En revanche, une personne peut tout à fait suivre une thérapie individuelle en parallèle d'une médiation familiale.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <button class="faq-question" onclick="toggle(this)">
+    <span class="faq-question-text">Les séances peuvent-elles se faire en visio ?</span>
+    <span class="faq-icon">+</span>
+  </button>
+  <div class="faq-answer">
+    <p>L'entretien préalable peut se faire en visio ou en cabinet, selon votre préférence. Les séances de médiation se déroulent en cabinet — la présence physique des personnes concernées est importante pour la qualité des échanges. Des exceptions peuvent être envisagées dans des situations particulières — nous en discutons lors du premier contact.</p>
+  </div>
+</div>
+
+<script>
+  function toggle(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
